@@ -1,0 +1,354 @@
+{% extends "base.html" %}
+
+{% block title %}Book Tickets - MSB Cinemas{% endblock %}
+
+{% block extra_css %}
+<style>
+    .booking-layout {
+        display: grid;
+        grid-template-columns: 1.2fr 1.8fr;
+        gap: 3rem;
+        align-items: start;
+        margin-top: 2rem;
+    }
+
+    @media (max-width: 992px) {
+        .booking-layout {
+            grid-template-columns: 1fr;
+            gap: 2rem;
+        }
+    }
+
+    /* Steps and selections */
+    .step-section {
+        background: var(--bg-card);
+        border: 1px solid var(--border-glass);
+        border-radius: 12px;
+        padding: 2rem;
+        margin-bottom: 2rem;
+    }
+
+    .step-title {
+        font-size: 1.25rem;
+        color: var(--accent);
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        margin-bottom: 1.5rem;
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        padding-bottom: 0.75rem;
+    }
+
+    .step-title span {
+        background: var(--primary);
+        color: #fff;
+        width: 25px;
+        height: 25px;
+        border-radius: 50%;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 0.85rem;
+        font-weight: 800;
+        box-shadow: var(--shadow-red);
+    }
+
+    /* Movie list selector */
+    .movie-select-container {
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+    }
+
+    .movie-select-item {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        padding: 0.75rem;
+        border-radius: 6px;
+        border: 1px solid rgba(255, 255, 255, 0.05);
+        cursor: pointer;
+        transition: var(--transition);
+        background: rgba(255, 255, 255, 0.02);
+    }
+
+    .movie-select-item:hover, .movie-select-item.selected {
+        border-color: var(--accent);
+        background: rgba(255, 215, 0, 0.05);
+        box-shadow: 0 0 10px rgba(255, 215, 0, 0.15);
+    }
+
+    .movie-select-item .movie-icon {
+        font-size: 1.5rem;
+        color: var(--primary);
+        min-width: 40px;
+        height: 40px;
+        background: rgba(229, 9, 20, 0.1);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 50%;
+        border: 1px solid rgba(229, 9, 20, 0.2);
+    }
+
+    .movie-select-item .movie-info h4 {
+        margin-bottom: 0;
+        font-size: 1rem;
+    }
+
+    .movie-select-item .movie-info p {
+        font-size: 0.75rem;
+        color: var(--text-muted);
+    }
+
+    /* Time slots picker */
+    .time-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(90px, 1fr));
+        gap: 0.75rem;
+    }
+
+    .time-slot {
+        background: var(--bg-input);
+        border: 1px solid var(--border-glass);
+        color: var(--text-muted);
+        padding: 0.75rem 0.5rem;
+        border-radius: 4px;
+        text-align: center;
+        font-weight: 600;
+        font-size: 0.85rem;
+        cursor: pointer;
+        transition: var(--transition);
+    }
+
+    .time-slot:hover, .time-slot.selected {
+        background: var(--accent);
+        color: #000;
+        border-color: var(--accent);
+        box-shadow: var(--shadow-gold);
+    }
+
+    /* Theatre Layout styles */
+    .screen-container {
+        text-align: center;
+        margin-bottom: 3rem;
+        perspective: 400px;
+    }
+
+    .screen-curve {
+        height: 8px;
+        background: linear-gradient(to bottom, var(--accent) 0%, rgba(255, 215, 0, 0.2) 100%);
+        border-radius: 50%;
+        box-shadow: 0 4px 25px rgba(255, 215, 0, 0.6);
+        width: 80%;
+        margin: 0 auto 0.5rem;
+        transform: rotateX(-10deg);
+    }
+
+    .screen-label {
+        font-size: 0.75rem;
+        font-weight: 700;
+        letter-spacing: 4px;
+        color: var(--text-muted);
+        text-transform: uppercase;
+    }
+
+    .seat-grid {
+        display: grid;
+        grid-template-columns: repeat(5, 45px);
+        gap: 12px;
+        justify-content: center;
+        margin: 0 auto;
+        max-width: fit-content;
+    }
+
+    /* Legend */
+    .legend-container {
+        display: flex;
+        justify-content: center;
+        gap: 2rem;
+        margin-top: 2.5rem;
+        border-top: 1px solid rgba(255, 255, 255, 0.05);
+        padding-top: 1.5rem;
+        font-size: 0.85rem;
+    }
+
+    .legend-item {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+    }
+
+    .legend-box {
+        width: 15px;
+        height: 15px;
+        border-radius: 3px;
+    }
+
+    /* Pricing Drawer */
+    .pricing-drawer {
+        background: var(--bg-card);
+        border: 1px solid var(--border-glass);
+        border-radius: 12px;
+        padding: 2rem;
+        position: sticky;
+        top: 100px;
+    }
+
+    .invoice-row {
+        display: flex;
+        justify-content: space-between;
+        margin-bottom: 0.75rem;
+        font-size: 0.95rem;
+        color: var(--text-muted);
+    }
+
+    .invoice-total {
+        display: flex;
+        justify-content: space-between;
+        margin-top: 1.5rem;
+        padding-top: 1rem;
+        border-top: 1px dashed rgba(255, 255, 255, 0.1);
+        font-size: 1.35rem;
+        font-weight: 800;
+        color: var(--accent);
+        text-shadow: 0 0 10px rgba(255, 215, 0, 0.3);
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="section">
+    <h1 class="section-title">Select <span>Seats</span></h1>
+
+    <div class="booking-layout">
+        <!-- Selections Panel -->
+        <div class="selections-panel">
+            <!-- Movie Choice -->
+            <div class="step-section" id="booking-step-movie">
+                <h3 class="step-title"><span>1</span> Choose Movie</h3>
+                <div class="movie-select-container">
+                    {% for m in movies %}
+                        <div class="movie-select-item {% if request.args.get('movie_id') == m.id or loop.first %}selected{% endif %}" 
+                             data-movie-id="{{ m.id }}" data-movie-title="{{ m.title }}" id="movie-selector-{{ m.id }}">
+                            <div class="movie-icon"><i class="fa-solid fa-film"></i></div>
+                            <div class="movie-info">
+                                <h4>{{ m.title }}</h4>
+                                <p>{{ m.genre }} &bull; {{ m.duration }}</p>
+                            </div>
+                        </div>
+                    {% endfor %}
+                </div>
+            </div>
+
+            <!-- Date Choice -->
+            <div class="step-section" id="booking-step-date">
+                <h3 class="step-title"><span>2</span> Show Date</h3>
+                <div class="form-group" style="margin-bottom: 0;">
+                    <label class="form-label" for="booking-date">Choose Date</label>
+                    <input type="date" class="form-control" id="booking-date" name="show_date" required>
+                </div>
+            </div>
+
+            <!-- Show time Choice -->
+            <div class="step-section" id="booking-step-time">
+                <h3 class="step-title"><span>3</span> Show Time</h3>
+                <div class="time-grid" id="showtime-picker">
+                    <div class="time-slot selected" data-time="10:00 AM" id="time-slot-10">10:00 AM</div>
+                    <div class="time-slot" data-time="01:00 PM" id="time-slot-13">01:00 PM</div>
+                    <div class="time-slot" data-time="04:00 PM" id="time-slot-16">04:00 PM</div>
+                    <div class="time-slot" data-time="07:00 PM" id="time-slot-19">07:00 PM</div>
+                    <div class="time-slot" data-time="10:00 PM" id="time-slot-22">10:00 PM</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Theater Seating Layout & Live Checkout Drawer -->
+        <div>
+            <!-- Seat Selector -->
+            <div class="step-section" style="padding: 3rem 2rem;">
+                <div class="screen-container">
+                    <div class="screen-curve"></div>
+                    <div class="screen-label">SCREEN THIS WAY</div>
+                </div>
+
+                <!-- Seat Grid -->
+                <div class="seat-grid" id="seatGridContainer">
+                    <!-- Loaded dynamically via JavaScript -->
+                </div>
+
+                <!-- Legend -->
+                <div class="legend-container">
+                    <div class="legend-item">
+                        <div class="legend-box" style="background: linear-gradient(135deg, #2ecc71, #27ae60);"></div>
+                        <span>Available</span>
+                    </div>
+                    <div class="legend-item">
+                        <div class="legend-box" style="background: linear-gradient(135deg, #FFD700, #f1c40f);"></div>
+                        <span>Selected</span>
+                    </div>
+                    <div class="legend-item">
+                        <div class="legend-box" style="background: linear-gradient(135deg, #e74c3c, #c0392b);"></div>
+                        <span>Booked</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Pricing Summary -->
+            <div class="pricing-drawer" id="billing-summary-drawer">
+                <h2 style="font-size: 1.4rem; border-bottom: 1px solid rgba(255, 255, 255, 0.05); padding-bottom: 0.75rem; margin-bottom: 1.5rem;">
+                    <i class="fa-solid fa-receipt" style="color: var(--accent);"></i> Booking Invoice
+                </h2>
+
+                <div class="invoice-row">
+                    <span>Selected Movie</span>
+                    <strong id="invoice-movie-title" style="color:#FFF;">-</strong>
+                </div>
+                <div class="invoice-row">
+                    <span>Date & Showtime</span>
+                    <strong id="invoice-datetime" style="color:#FFF;">-</strong>
+                </div>
+                <div class="invoice-row">
+                    <span>Selected Seats</span>
+                    <strong id="invoice-seats" style="color: var(--accent);">-</strong>
+                </div>
+                <div class="invoice-row" style="margin-top: 1rem; padding-top: 1rem; border-top: 1px solid rgba(255,255,255,0.03);">
+                    <span>Ticket Price (Base)</span>
+                    <span id="invoice-ticket-rate">INR 250.00 / seat</span>
+                </div>
+                <div class="invoice-row">
+                    <span>Subtotal</span>
+                    <span id="invoice-subtotal">INR 0.00</span>
+                </div>
+                <div class="invoice-row">
+                    <span>GST (18%)</span>
+                    <span id="invoice-gst">INR 0.00</span>
+                </div>
+
+                <div class="invoice-total">
+                    <span>Grand Total</span>
+                    <span id="invoice-total">INR 0.00</span>
+                </div>
+
+                <!-- Final Booking Form Trigger -->
+                <form action="{{ url_for('book') }}" method="POST" id="form-booking-submit" style="margin-top: 2rem;">
+                    <input type="hidden" name="movie_id" id="form-movie-id">
+                    <input type="hidden" name="show_date" id="form-show-date">
+                    <input type="hidden" name="show_time" id="form-show-time">
+                    <input type="hidden" name="selected_seats" id="form-selected-seats">
+                    
+                    <button type="submit" class="btn btn-primary btn-block" style="width: 100%; padding: 1rem; font-size: 1rem;" id="btn-proceed-checkout" disabled>
+                        <i class="fa-solid fa-credit-card"></i> Proceed To Checkout
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{{ url_for('static', filename='js/booking.js') }}"></script>
+{% endblock %}

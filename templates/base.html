@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}MSB Cinemas - Premium Movie Experience{% endblock %}</title>
+    <!-- Meta Descriptions for SEO -->
+    <meta name="description" content="{% block meta_description %}Book movie tickets online at MSB Cinemas. Enjoy premium seating, Dolby Atmos sound, and a luxury movie-going experience with custom downloadable tickets.{% endblock %}">
+    
+    <!-- Google Fonts & Stylesheets -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/animations.css') }}">
+    
+    <!-- FontAwesome for Premium Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    {% block extra_css %}{% endblock %}
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header & Nav -->
+        <header>
+            <div class="nav-container">
+                <a href="{{ url_for('index') }}" class="logo" id="msb-logo">
+                    <i class="fa-solid fa-film"></i> MSB <span>CINEMAS</span>
+                </a>
+                
+                <nav>
+                    <ul class="nav-links">
+                        <li><a href="{{ url_for('index') }}" class="nav-link {% if request.path == '/' %}active{% endif %}" id="nav-home">Home</a></li>
+                        <li><a href="{{ url_for('about') }}" class="nav-link {% if request.path == '/about' %}active{% endif %}" id="nav-about">About Us</a></li>
+                        <li><a href="{{ url_for('contact') }}" class="nav-link {% if request.path == '/contact' %}active{% endif %}" id="nav-contact">Contact</a></li>
+                        {% if is_logged_in %}
+                            <li><a href="{{ url_for('book') }}" class="nav-link {% if request.path == '/book' %}active{% endif %}" id="nav-book">Book Tickets</a></li>
+                        {% endif %}
+                    </ul>
+                </nav>
+
+                <div class="auth-buttons">
+                    {% if is_logged_in %}
+                        <span style="color: var(--accent); font-size: 0.9rem; font-weight: 600;" id="user-greeting">
+                            <i class="fa-solid fa-user-astronaut"></i> {{ user_name }}
+                        </span>
+                        <a href="{{ url_for('logout') }}" class="btn btn-outline" style="padding: 0.5rem 1rem; font-size: 0.8rem;" id="btn-logout">
+                            <i class="fa-solid fa-sign-out-alt"></i> Logout
+                        </a>
+                    {% else %}
+                        <a href="{{ url_for('login') }}" class="btn btn-outline" style="padding: 0.5rem 1rem; font-size: 0.8rem;" id="btn-login-nav">Login</a>
+                        <a href="{{ url_for('signup') }}" class="btn btn-primary" style="padding: 0.5rem 1rem; font-size: 0.8rem;" id="btn-signup-nav">Sign Up</a>
+                    {% endif %}
+                </div>
+            </div>
+        </header>
+
+        <!-- Flash Messaging -->
+        <div class="alerts-container">
+            {% with messages = get_flashed_messages(with_categories=true) %}
+                {% if messages %}
+                    {% for category, message in messages %}
+                        <div class="alert alert-{{ category }}" id="alert-{{ loop.index }}">
+                            <span><i class="fa-solid {% if category == 'success' %}fa-circle-check{% elif category == 'danger' %}fa-circle-xmark{% else %}fa-circle-exclamation{% endif %}"></i> &nbsp;{{ message }}</span>
+                            <button class="alert-close" aria-label="Close Alert">&times;</button>
+                        </div>
+                    {% endfor %}
+                {% endif %}
+            {% endwith %}
+        </div>
+
+        <!-- Main Body -->
+        <main>
+            {% block content %}{% endblock %}
+        </main>
+
+        <!-- Footer -->
+        <footer>
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>MSB Cinemas</h4>
+                    <p style="margin-top: 1rem;">Experience movies like never before in our luxury theatres featuring Dolby Atmos sound, premium recliners, and custom gourmet catering.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="{{ url_for('index') }}">Home</a></li>
+                        <li><a href="{{ url_for('about') }}">About Us</a></li>
+                        <li><a href="{{ url_for('contact') }}">Contact & Support</a></li>
+                        <li><a href="{{ url_for('book') }}">Book Tickets</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Facilities</h4>
+                    <p><i class="fa-solid fa-circle-check" style="color: var(--accent);"></i> Dolby Atmos Audio</p>
+                    <p><i class="fa-solid fa-circle-check" style="color: var(--accent);"></i> Cozy Recliner Seats</p>
+                    <p><i class="fa-solid fa-circle-check" style="color: var(--accent);"></i> Online Booking & QR Passes</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 MSB Cinemas. All Rights Reserved. Crafted for the ultimate movie-goer experience.</p>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Scripts -->
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+    {% block extra_js %}{% endblock %}
+</body>
+</html>

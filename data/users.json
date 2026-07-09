@@ -1,0 +1,14 @@
+[
+  {
+    "name": "Test User",
+    "email": "testuser@example.com",
+    "mobile": "9876543210",
+    "password": "scrypt:32768:8:1$TLkj4bXGVLvJcxhL$65d93da719a1d4f6b5a16d1b2802ea5e64bb4580e4d2d2be077aab27cf53d6d7906639b2ff6939cd53e8463d446d6182cb4e2164b487625a7312b664a42ea0d3"
+  },
+  {
+    "name": "Santhosh Balaji",
+    "email": "santhoshassanta@gmail.com",
+    "mobile": "1235698745",
+    "password": "scrypt:32768:8:1$cyOCQ16WWN5NSblT$b1187b5b69a5c829858a2b4123e21a31ae4fdb466e2e8089d862af194bdce2152591316a151aee85dc277e8a637cdde8b37f9a04aa80b56aafc6eb14014639b6"
+  }
+]

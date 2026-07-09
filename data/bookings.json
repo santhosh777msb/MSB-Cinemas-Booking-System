@@ -1,0 +1,141 @@
+[
+  {
+    "booking_id": "MSB-2A4A8391",
+    "user_email": "santhoshassanta@gmail.com",
+    "user_name": "Santhosh Balaji",
+    "user_mobile": "1235698745",
+    "movie_id": "m3",
+    "movie_title": "Avengers: Secret Wars",
+    "show_date": "2026-06-12",
+    "show_time": "04:00 PM",
+    "seats": [
+      "A3",
+      "B3",
+      "C3",
+      "D3"
+    ],
+    "ticket_count": 4,
+    "subtotal": 1000.0,
+    "gst": 180.0,
+    "total": 1180.0,
+    "payment_method": "Pay at Counter",
+    "booking_date": "2026-06-05 11:33:16"
+  },
+  {
+    "booking_id": "MSB-478ABF8D",
+    "user_email": "santhoshassanta@gmail.com",
+    "user_name": "Santhosh Balaji",
+    "user_mobile": "1235698745",
+    "movie_id": "m1",
+    "movie_title": "Interstellar: IMAX Edition",
+    "show_date": "2026-06-08",
+    "show_time": "10:00 AM",
+    "seats": [
+      "A5",
+      "A4",
+      "A3"
+    ],
+    "ticket_count": 3,
+    "subtotal": 750.0,
+    "gst": 135.0,
+    "total": 885.0,
+    "payment_method": "Google Pay",
+    "booking_date": "2026-06-08 10:56:34"
+  },
+  {
+    "booking_id": "MSB-37E1CDB1",
+    "user_email": "santhoshassanta@gmail.com",
+    "user_name": "Santhosh Balaji",
+    "user_mobile": "1235698745",
+    "movie_id": "m3",
+    "movie_title": "Avengers: Secret Wars",
+    "show_date": "2026-06-23",
+    "show_time": "10:00 AM",
+    "seats": [
+      "D5",
+      "C5",
+      "B5",
+      "A5",
+      "A4",
+      "B4",
+      "D4",
+      "C4",
+      "D3",
+      "C3",
+      "B3",
+      "A3",
+      "B2",
+      "A2",
+      "C2",
+      "D2",
+      "D1",
+      "C1",
+      "B1",
+      "A1"
+    ],
+    "ticket_count": 20,
+    "subtotal": 5000.0,
+    "gst": 900.0,
+    "total": 5900.0,
+    "payment_method": "Pay at Counter",
+    "booking_date": "2026-06-23 14:02:22"
+  },
+  {
+    "booking_id": "MSB-305BBBBE",
+    "user_email": "santhoshassanta@gmail.com",
+    "user_name": "Santhosh Balaji",
+    "user_mobile": "1235698745",
+    "movie_id": "m1",
+    "movie_title": "Interstellar: IMAX Edition",
+    "show_date": "2026-06-23",
+    "show_time": "10:00 AM",
+    "seats": [
+      "B2",
+      "B3"
+    ],
+    "ticket_count": 2,
+    "subtotal": 500.0,
+    "gst": 90.0,
+    "total": 590.0,
+    "payment_method": "Pay at Counter",
+    "booking_date": "2026-06-23 14:32:55"
+  },
+  {
+    "booking_id": "MSB-3E227BCE",
+    "user_email": "santhoshassanta@gmail.com",
+    "user_name": "Santhosh Balaji",
+    "user_mobile": "1235698745",
+    "movie_id": "m3",
+    "movie_title": "Avengers: Secret Wars",
+    "show_date": "2026-07-15",
+    "show_time": "01:00 PM",
+    "seats": [
+      "D1"
+    ],
+    "ticket_count": 1,
+    "subtotal": 250.0,
+    "gst": 45.0,
+    "total": 295.0,
+    "payment_method": "Google Pay",
+    "booking_date": "2026-07-09 14:50:01"
+  },
+  {
+    "booking_id": "MSB-5DE5084C",
+    "user_email": "santhoshassanta@gmail.com",
+    "user_name": "Santhosh Balaji",
+    "user_mobile": "1235698745",
+    "movie_id": "m1",
+    "movie_title": "Interstellar: IMAX Edition",
+    "show_date": "2026-07-09",
+    "show_time": "10:00 AM",
+    "seats": [
+      "C3"
+    ],
+    "ticket_count": 1,
+    "subtotal": 250.0,
+    "gst": 45.0,
+    "total": 295.0,
+    "payment_method": "Pay at Counter",
+    "booking_date": "2026-07-09 14:50:57"
+  }
+]

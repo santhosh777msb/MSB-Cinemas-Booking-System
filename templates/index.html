@@ -1,0 +1,269 @@
+{% extends "base.html" %}
+
+{% block title %}MSB Cinemas - Welcome to the Luxury Cinema Experience{% endblock %}
+
+{% block extra_css %}
+<style>
+    /* Hero section styles */
+    .hero-section {
+        position: relative;
+        min-height: 80vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        background: radial-gradient(circle at center, #180305 0%, #060606 100%);
+        overflow: hidden;
+        border-bottom: 1px solid var(--border-glass);
+        padding: 4rem 2rem;
+    }
+
+    .hero-content {
+        z-index: 10;
+        max-width: 800px;
+        position: relative;
+    }
+
+    .hero-badge {
+        background: rgba(229, 9, 20, 0.15);
+        color: var(--primary);
+        border: 1px solid var(--primary);
+        padding: 0.5rem 1.25rem;
+        border-radius: 50px;
+        font-weight: 700;
+        font-size: 0.85rem;
+        text-transform: uppercase;
+        letter-spacing: 2px;
+        margin-bottom: 2rem;
+        display: inline-block;
+        box-shadow: 0 0 15px rgba(229, 9, 20, 0.2);
+    }
+
+    .hero-title {
+        font-size: 4rem;
+        font-weight: 800;
+        line-height: 1.1;
+        letter-spacing: -1px;
+        margin-bottom: 1.5rem;
+        text-transform: uppercase;
+    }
+
+    .hero-title span {
+        color: var(--accent);
+        text-shadow: 0 0 15px rgba(255, 215, 0, 0.5);
+    }
+
+    .hero-desc {
+        color: var(--text-muted);
+        font-size: 1.25rem;
+        margin-bottom: 3rem;
+        max-width: 600px;
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .hero-actions {
+        display: flex;
+        gap: 1.5rem;
+        justify-content: center;
+    }
+
+    /* Media section */
+    .upcoming-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+        gap: 2rem;
+    }
+
+    .upcoming-card {
+        background: #0d0d0d;
+        border-radius: 12px;
+        overflow: hidden;
+        border: 1px solid var(--border-glass);
+        position: relative;
+        transition: var(--transition);
+        aspect-ratio: 16/10;
+    }
+
+    .upcoming-card img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        opacity: 0.6;
+        transition: var(--transition);
+    }
+
+    .coming-soon-badge {
+        position: absolute;
+        top: 15px;
+        left: 15px;
+        background: var(--accent);
+        color: #000;
+        font-weight: 800;
+        font-size: 0.75rem;
+        padding: 0.35rem 0.75rem;
+        border-radius: 4px;
+        z-index: 5;
+    }
+
+    .upcoming-info {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        padding: 1.5rem;
+        background: linear-gradient(to top, rgba(0,0,0,0.95) 0%, rgba(0,0,0,0) 100%);
+    }
+
+    .upcoming-title {
+        font-size: 1.25rem;
+        font-weight: 700;
+        margin-bottom: 0.25rem;
+    }
+
+    .upcoming-date {
+        color: var(--accent);
+        font-size: 0.85rem;
+        font-weight: 600;
+    }
+
+    .upcoming-card:hover {
+        border-color: var(--primary);
+        box-shadow: var(--shadow-red);
+    }
+
+    .upcoming-card:hover img {
+        opacity: 0.8;
+        transform: scale(1.05);
+    }
+
+    /* Cinematic illustrations */
+    .film-strip-decoration {
+        height: 35px;
+        background: #111;
+        background-image: 
+            radial-gradient(circle, #000 5px, transparent 6px),
+            radial-gradient(circle, #000 5px, transparent 6px);
+        background-size: 30px 30px;
+        background-position: 0 5px, 15px 20px;
+        opacity: 0.3;
+        border-top: 2px dashed var(--accent);
+        border-bottom: 2px dashed var(--accent);
+        margin: 2rem 0;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<!-- Theater Curtains Opening Element -->
+<div class="curtains-wrapper" id="curtainsWrapper">
+    <div class="curtain curtain-left"></div>
+    <div class="curtain curtain-right"></div>
+</div>
+
+<!-- Hero Cinematic Section -->
+<section class="hero-section" id="hero-banner">
+    <!-- Popcorn Falling Particles Canvas -->
+    <canvas class="popcorn-canvas" id="popcornCanvas"></canvas>
+    
+    <!-- Sweeping Spotlights -->
+    <div class="spotlight-container">
+        <div class="spotlight"></div>
+        <div class="spotlight spotlight-2"></div>
+    </div>
+    
+    <!-- Projector Beam -->
+    <div class="projector-beam"></div>
+
+    <div class="hero-content">
+        <div class="hero-badge" id="hero-exclusive-badge">
+            <i class="fa-solid fa-star"></i> The Premium IMAX Experience
+        </div>
+        <h1 class="hero-title" id="hero-welcome-title">
+            Welcome to <br><span>MSB Cinemas</span>
+        </h1>
+        <p class="hero-desc">
+            Immerse yourself in cinematic luxury. Browse the latest blockbuster movies, select premium seats, and get your custom collectible pass instantly.
+        </p>
+        
+        <div class="hero-actions">
+            <a href="#featured-movies" class="btn btn-primary btn-lg" id="btn-browse-hero">
+                <i class="fa-solid fa-ticket"></i> Book Now
+            </a>
+            {% if not is_logged_in %}
+                <a href="{{ url_for('signup') }}" class="btn btn-outline btn-lg" id="btn-signup-hero">
+                    Create Account
+                </a>
+            {% endif %}
+        </div>
+    </div>
+</section>
+
+<!-- Featured Movies Section -->
+<section class="section" id="featured-movies">
+    <h2 class="section-title">Now <span>Screening</span></h2>
+    
+    <div class="movies-grid">
+        {% if featured %}
+            {% for movie in featured %}
+                <div class="movie-card" id="movie-card-{{ movie.id }}">
+                    <div class="movie-poster-wrapper">
+                        <span class="movie-rating-badge">{{ movie.rating }}</span>
+                        <!-- Custom dynamic visual theme or local source fallback -->
+                        <div style="width: 100%; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; background: linear-gradient(135deg, #1c1c1c, #0a0a0a); color: var(--accent); padding: 1.5rem; text-align: center;">
+                            <i class="fa-solid fa-clapperboard" style="font-size: 2.5rem; margin-bottom: 1rem; color: var(--primary);"></i>
+                            <span style="font-weight: 800; font-size: 1.1rem; color: #FFF;">{{ movie.title }}</span>
+                            <span style="font-size: 0.75rem; margin-top: 0.5rem; color: var(--text-muted);">{{ movie.genre }}</span>
+                        </div>
+                    </div>
+                    <div class="movie-details">
+                        <span class="movie-genre">{{ movie.genre }}</span>
+                        <h3 class="movie-title">{{ movie.title }}</h3>
+                        <p style="font-size: 0.8rem; color: var(--text-muted); margin-bottom: 1rem; line-height: 1.4;">
+                            {{ movie.description }}
+                        </p>
+                        <div class="movie-meta">
+                            <span><i class="fa-regular fa-clock"></i> {{ movie.duration }}</span>
+                            <span style="color: var(--accent); font-weight: bold;"><i class="fa-solid fa-star"></i> IMAX</span>
+                        </div>
+                        <a href="{{ url_for('book') }}?movie_id={{ movie.id }}" class="btn btn-primary btn-block" style="width: 100%;" id="btn-book-{{ movie.id }}">
+                            <i class="fa-solid fa-circle-play"></i> Book Now
+                        </a>
+                    </div>
+                </div>
+            {% endfor %}
+        {% else %}
+            <p style="grid-column: 1/-1; text-align: center; color: var(--text-muted);">No movies are currently featured.</p>
+        {% endif %}
+    </div>
+</section>
+
+<!-- Film Strip Divider -->
+<div class="film-strip-decoration"></div>
+
+<!-- Upcoming Movies Section -->
+<section class="section" id="upcoming-movies" style="padding-top: 2rem;">
+    <h2 class="section-title">Coming <span>Soon</span></h2>
+    
+    <div class="upcoming-grid">
+        {% if upcoming %}
+            {% for movie in upcoming %}
+                <div class="upcoming-card" id="upcoming-card-{{ movie.id }}">
+                    <span class="coming-soon-badge">COMEDY / SCI-FI</span>
+                    <div style="width:100%; height:100%; background: linear-gradient(135deg, #121212, #240205); display:flex; flex-direction:column; align-items:center; justify-content:center; color:#fff; padding: 1.5rem; text-align:center;">
+                        <i class="fa-regular fa-calendar-check" style="font-size: 2rem; color: var(--accent); margin-bottom: 0.75rem;"></i>
+                        <h4 style="font-size: 1.05rem; font-weight:700; margin-bottom: 0.25rem;">{{ movie.title }}</h4>
+                        <span style="color: var(--accent); font-size: 0.8rem; font-weight:600;">Releasing: {{ movie.release_date }}</span>
+                    </div>
+                </div>
+            {% endfor %}
+        {% else %}
+            <p style="grid-column: 1/-1; text-align: center; color: var(--text-muted);">No upcoming movies listed.</p>
+        {% endif %}
+    </div>
+</section>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{{ url_for('static', filename='js/animations.js') }}"></script>
+{% endblock %}

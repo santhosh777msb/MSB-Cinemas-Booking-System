@@ -1,0 +1,207 @@
+{% extends "base.html" %}
+
+{% block title %}About MSB Cinemas - The Pinnacle of Theater Luxury{% endblock %}
+
+{% block extra_css %}
+<style>
+    .about-hero {
+        text-align: center;
+        padding: 4rem 2rem;
+        background: linear-gradient(180deg, #120204 0%, #060606 100%);
+        border-bottom: 1px solid var(--border-glass);
+    }
+    
+    .about-title {
+        font-size: 3rem;
+        font-weight: 800;
+        text-transform: uppercase;
+        margin-bottom: 1rem;
+    }
+
+    .about-title span {
+        color: var(--accent);
+    }
+
+    .about-subtitle {
+        color: var(--text-muted);
+        max-width: 600px;
+        margin: 0 auto;
+        font-size: 1.1rem;
+    }
+
+    .about-content-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 4rem;
+        align-items: center;
+        margin-top: 4rem;
+        margin-bottom: 4rem;
+    }
+
+    @media (max-width: 768px) {
+        .about-content-grid {
+            grid-template-columns: 1fr;
+            gap: 2rem;
+        }
+    }
+
+    .facilities-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+        gap: 2rem;
+        margin-top: 4rem;
+    }
+
+    .facility-card {
+        background: var(--bg-card);
+        border: 1px solid var(--border-glass);
+        border-radius: 8px;
+        padding: 2rem 1.5rem;
+        text-align: center;
+        transition: var(--transition);
+    }
+
+    .facility-card i {
+        font-size: 2.5rem;
+        color: var(--accent);
+        margin-bottom: 1rem;
+        text-shadow: 0 0 10px rgba(255, 215, 0, 0.3);
+    }
+
+    .facility-card h3 {
+        font-size: 1.1rem;
+        margin-bottom: 0.5rem;
+    }
+
+    .facility-card p {
+        font-size: 0.85rem;
+        color: var(--text-muted);
+    }
+
+    .facility-card:hover {
+        transform: translateY(-5px);
+        border-color: var(--primary);
+        box-shadow: var(--shadow-red);
+    }
+
+    /* Showcase gallery */
+    .gallery-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 1.5rem;
+        margin-top: 3rem;
+    }
+
+    @media(max-width: 768px) {
+        .gallery-grid {
+            grid-template-columns: 1fr;
+        }
+    }
+
+    .gallery-item {
+        border-radius: 8px;
+        overflow: hidden;
+        border: 1px solid var(--border-glass);
+        aspect-ratio: 4/3;
+        position: relative;
+        cursor: pointer;
+        transition: var(--transition);
+    }
+
+    .gallery-item div {
+        width: 100%;
+        height: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: linear-gradient(135deg, #1f0205, #080808);
+        color: var(--accent);
+        font-weight: 700;
+        transition: var(--transition);
+    }
+
+    .gallery-item:hover {
+        transform: scale(1.03);
+        border-color: var(--accent);
+        box-shadow: var(--shadow-gold);
+    }
+
+    .gallery-item:hover div {
+        background: linear-gradient(135deg, #3d050a, #111);
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<section class="about-hero">
+    <h1 class="about-title" id="about-main-heading">Inside <span>MSB Cinemas</span></h1>
+    <p class="about-subtitle">Where cutting-edge cinema engineering meets premium theater hospitality.</p>
+</section>
+
+<div class="section" style="padding-top: 2rem;">
+    <!-- Vision & Mission -->
+    <div class="about-content-grid">
+        <div class="glass-card" id="card-vision">
+            <h2 style="color: var(--accent);"><i class="fa-solid fa-eye"></i> Our Vision</h2>
+            <p style="margin-top: 1rem; color: var(--text-silver);">
+                To redefine the cinematic landscape by constructing premium viewing spaces that transform standard screenings into memorable events. We merge luxury, visual excellence, and comfort.
+            </p>
+        </div>
+        <div class="glass-card" id="card-mission">
+            <h2 style="color: var(--primary);"><i class="fa-solid fa-bullseye"></i> Our Mission</h2>
+            <p style="margin-top: 1rem; color: var(--text-silver);">
+                To consistently deliver breathtaking movie experiences utilizing state-of-the-art audiovisual setups, custom reclining seats, bespoke booking methods, and red-carpet hospitality.
+            </p>
+        </div>
+    </div>
+
+    <!-- Facilities -->
+    <h2 class="section-title">Theater <span>Facilities</span></h2>
+    <div class="facilities-grid" id="facilities-container">
+        <div class="facility-card" id="facility-dolby">
+            <i class="fa-solid fa-volume-high"></i>
+            <h3>Dolby Atmos</h3>
+            <p>Moving audio that flows all around you with breathtaking realism.</p>
+        </div>
+        <div class="facility-card" id="facility-seating">
+            <i class="fa-solid fa-couch"></i>
+            <h3>Recliner Seating</h3>
+            <p>Premium Italian leather push-button recliner layouts for maximum comfort.</p>
+        </div>
+        <div class="facility-card" id="facility-ac">
+            <i class="fa-solid fa-snowflake"></i>
+            <h3>Fully Air Conditioned</h3>
+            <p>Climate controlled theaters optimized for ultimate comfort year-round.</p>
+        </div>
+        <div class="facility-card" id="facility-booking">
+            <i class="fa-solid fa-mobile-screen-button"></i>
+            <h3>Online Booking</h3>
+            <p>Reserve seats, pay, and get collectible pass tickets instantly online.</p>
+        </div>
+        <div class="facility-card" id="facility-snack">
+            <i class="fa-solid fa-burger"></i>
+            <h3>Snack Bar</h3>
+            <p>Gourmet popcorn, Nachos, Pizzas, and custom red-carpet refreshments.</p>
+        </div>
+        <div class="facility-card" id="facility-parking">
+            <i class="fa-solid fa-car"></i>
+            <h3>Valet Parking</h3>
+            <p>Spacious secure multilevel parking spaces with optional valet services.</p>
+        </div>
+    </div>
+
+    <!-- Cinema Gallery -->
+    <h2 class="section-title" style="margin-top: 5rem;">Cinema <span>Gallery</span></h2>
+    <div class="gallery-grid" id="gallery-container">
+        <div class="gallery-item">
+            <div><i class="fa-solid fa-film"></i> &nbsp; IMAX SCREEN THEATER</div>
+        </div>
+        <div class="gallery-item">
+            <div><i class="fa-solid fa-couch"></i> &nbsp; VIP RECLINER LOUNGE</div>
+        </div>
+        <div class="gallery-item">
+            <div><i class="fa-solid fa-martini-glass-citrus"></i> &nbsp; CINEMA SNACK BAR</div>
+        </div>
+    </div>
+</div>
+{% endblock %}

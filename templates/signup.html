@@ -1,0 +1,109 @@
+{% extends "base.html" %}
+
+{% block title %}Sign Up - MSB Cinemas{% endblock %}
+
+{% block extra_css %}
+<style>
+    .auth-section {
+        min-height: 80vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 3rem 1.5rem;
+        background: radial-gradient(circle at center, #150305 0%, #060606 100%);
+    }
+
+    .auth-card {
+        width: 100%;
+        max-width: 500px;
+    }
+
+    .auth-header {
+        text-align: center;
+        margin-bottom: 2rem;
+    }
+
+    .auth-header i {
+        font-size: 3rem;
+        color: var(--accent);
+        text-shadow: 0 0 15px rgba(255, 215, 0, 0.4);
+        margin-bottom: 1rem;
+    }
+
+    .auth-header h2 {
+        font-size: 1.75rem;
+        font-weight: 800;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+    }
+
+    .auth-header p {
+        color: var(--text-muted);
+        font-size: 0.9rem;
+    }
+
+    .auth-footer {
+        text-align: center;
+        margin-top: 2rem;
+        font-size: 0.9rem;
+        color: var(--text-muted);
+    }
+
+    .auth-footer a {
+        color: var(--accent);
+        font-weight: 600;
+    }
+
+    .auth-footer a:hover {
+        text-decoration: underline;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<section class="auth-section">
+    <div class="glass-card auth-card" id="signup-card-container">
+        <div class="auth-header">
+            <i class="fa-solid fa-address-card"></i>
+            <h2>Join MSB Cinemas</h2>
+            <p>Create a membership for premium ticket bookings</p>
+        </div>
+
+        <form action="{{ url_for('signup') }}" method="POST" id="form-signup">
+            <div class="form-group">
+                <label class="form-label" for="signup-name">Full Name</label>
+                <input type="text" class="form-control" id="signup-name" name="name" required placeholder="John Doe">
+            </div>
+
+            <div class="form-group">
+                <label class="form-label" for="signup-email">Email Address</label>
+                <input type="email" class="form-control" id="signup-email" name="email" required placeholder="name@example.com">
+            </div>
+
+            <div class="form-group">
+                <label class="form-label" for="signup-mobile">Mobile Number</label>
+                <input type="tel" class="form-control" id="signup-mobile" name="mobile" required placeholder="9876543210" pattern="[0-9]{10}">
+                <small style="color: var(--text-muted); font-size: 0.75rem;">10-digit mobile number</small>
+            </div>
+
+            <div class="form-group">
+                <label class="form-label" for="signup-password">Password</label>
+                <input type="password" class="form-control" id="signup-password" name="password" required placeholder="••••••••" minlength="6">
+            </div>
+
+            <div class="form-group">
+                <label class="form-label" for="signup-confirm-password">Confirm Password</label>
+                <input type="password" class="form-control" id="signup-confirm-password" name="confirm_password" required placeholder="••••••••">
+            </div>
+
+            <button type="submit" class="btn btn-accent" style="width: 100%; margin-top: 1.5rem; padding: 0.9rem;" id="btn-submit-signup">
+                <i class="fa-solid fa-user-plus"></i> Create Account
+            </button>
+        </form>
+
+        <div class="auth-footer">
+            Already have an account? <a href="{{ url_for('login') }}" id="link-login-auth">Log In Here</a>
+        </div>
+    </div>
+</section>
+{% endblock %}

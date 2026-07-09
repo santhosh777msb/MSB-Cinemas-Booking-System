@@ -1,0 +1,54 @@
+[
+  {
+    "id": "m1",
+    "title": "Interstellar: IMAX Edition",
+    "poster": "interstellar.jpg",
+    "genre": "Sci-Fi / Drama",
+    "duration": "169 min",
+    "rating": "PG-13",
+    "status": "featured",
+    "description": "A team of explorers travel through a wormhole in space in an attempt to ensure humanity's survival."
+  },
+  {
+    "id": "m2",
+    "title": "Gladiator II",
+    "poster": "gladiator2.jpg",
+    "genre": "Action / Adventure",
+    "duration": "148 min",
+    "rating": "R",
+    "status": "featured",
+    "description": "Years after witnessing the death of the revered hero Maximus, Lucius is forced to enter the Colosseum."
+  },
+  {
+    "id": "m3",
+    "title": "Avengers: Secret Wars",
+    "poster": "avengers.jpg",
+    "genre": "Action / Sci-Fi",
+    "duration": "165 min",
+    "rating": "PG-13",
+    "status": "featured",
+    "description": "The culmination of the Multiverse Saga, bringing together iconic heroes to defend the fabric of reality."
+  },
+  {
+    "id": "m4",
+    "title": "Dune: Part Three",
+    "poster": "dune3.jpg",
+    "genre": "Sci-Fi / Adventure",
+    "duration": "180 min",
+    "rating": "PG-13",
+    "status": "upcoming",
+    "description": "Paul Atreides continues his mythical journey as he unites with Chani and the Fremen to seek revenge.",
+    "release_date": "Dec 18, 2026"
+  },
+  {
+    "id": "m5",
+    "title": "The Dark Knight: Re-Release",
+    "poster": "darkknight.jpg",
+    "genre": "Action / Crime",
+    "duration": "152 min",
+    "rating": "PG-13",
+    "status": "upcoming",
+    "description": "When the menace known as the Joker wreaks havoc and chaos on the people of Gotham.",
+    "release_date": "Oct 10, 2026"
+  }
+]

@@ -1,0 +1,245 @@
+{% extends "base.html" %}
+
+{% block title %}Payment Checkout - MSB Cinemas{% endblock %}
+
+{% block extra_css %}
+<style>
+    .payment-layout {
+        display: grid;
+        grid-template-columns: 1fr 1.2fr;
+        gap: 3rem;
+        align-items: start;
+        margin-top: 2rem;
+    }
+
+    @media (max-width: 768px) {
+        .payment-layout {
+            grid-template-columns: 1fr;
+            gap: 2rem;
+        }
+    }
+
+    .bill-invoice-card {
+        background: #0d0d0d;
+        border-radius: 12px;
+        padding: 2.5rem;
+        border: 1px solid var(--border-red);
+        box-shadow: var(--shadow-red);
+    }
+
+    .bill-header {
+        text-align: center;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        padding-bottom: 1.5rem;
+        margin-bottom: 1.5rem;
+    }
+
+    .bill-header i {
+        font-size: 2.5rem;
+        color: var(--primary);
+    }
+
+    .bill-header h3 {
+        font-size: 1.25rem;
+        margin-top: 0.5rem;
+        letter-spacing: 1px;
+    }
+
+    /* Tabs styling */
+    .payment-tabs {
+        display: flex;
+        border-bottom: 1.5px solid rgba(255, 255, 255, 0.05);
+        margin-bottom: 2rem;
+        gap: 1rem;
+    }
+
+    .payment-tab {
+        flex: 1;
+        text-align: center;
+        padding: 1rem;
+        cursor: pointer;
+        font-weight: 700;
+        font-size: 0.95rem;
+        color: var(--text-muted);
+        border-bottom: 3px solid transparent;
+        transition: var(--transition);
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+    }
+
+    .payment-tab:hover, .payment-tab.active {
+        color: var(--accent);
+        border-bottom-color: var(--accent);
+    }
+
+    .method-content {
+        display: none;
+        animation: fadeIn 0.4s ease-out;
+    }
+
+    .method-content.active {
+        display: block;
+    }
+
+    .qr-container {
+        text-align: center;
+        margin: 1.5rem 0;
+        padding: 1.5rem;
+        background: #fff;
+        border-radius: 8px;
+        width: 180px;
+        height: 180px;
+        margin-left: auto;
+        margin-right: auto;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+    }
+
+    .qr-container div {
+        color: #000;
+        font-weight: 800;
+        font-size: 0.8rem;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .payment-details-box {
+        background: rgba(255, 215, 0, 0.02);
+        border: 1px dashed var(--border-glass);
+        border-radius: 8px;
+        padding: 1.5rem;
+        text-align: center;
+        margin-bottom: 2rem;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="section">
+    <h1 class="section-title">Payment <span>Checkout</span></h1>
+
+    <div class="payment-layout">
+        <!-- Billing summary -->
+        <div class="bill-invoice-card" id="checkout-invoice-card">
+            <div class="bill-header">
+                <i class="fa-solid fa-receipt"></i>
+                <h3>MSB Cinemas Invoice</h3>
+                <p style="font-size: 0.8rem; color: var(--text-muted);">Confirm details before paying</p>
+            </div>
+
+            <div class="invoice-row" style="margin-bottom: 1rem;">
+                <span style="font-size: 0.85rem; text-transform: uppercase; color: var(--accent);">Movie Title</span>
+                <span style="font-weight: 700; font-size: 1.15rem; color:#FFF;">{{ booking.movie_title }}</span>
+            </div>
+            <div class="invoice-row">
+                <span>Date & Time</span>
+                <span style="font-weight: 600; color: #FFF;">{{ booking.show_date }} &bull; {{ booking.show_time }}</span>
+            </div>
+            <div class="invoice-row">
+                <span>Seats Selected</span>
+                <span style="font-weight: 700; color: var(--accent);">{{ booking.seats | join(', ') }}</span>
+            </div>
+            <div class="invoice-row">
+                <span>Ticket Count</span>
+                <span>{{ booking.ticket_count }}</span>
+            </div>
+            
+            <div style="border-top: 1px solid rgba(255,255,255,0.05); margin-top: 1.5rem; padding-top: 1.5rem;">
+                <div class="invoice-row">
+                    <span>Base Amount</span>
+                    <span>INR {{ booking.subtotal | calc_two_decimals if hasattr else '%.2f' | format(booking.subtotal) }}</span>
+                </div>
+                <div class="invoice-row">
+                    <span>GST (18%)</span>
+                    <span>INR {{ '%.2f' | format(booking.gst) }}</span>
+                </div>
+                <div class="invoice-row" style="margin-top: 1.5rem; padding-top: 1.5rem; border-top: 1px dashed rgba(255,255,255,0.1); font-size: 1.5rem; font-weight: 800; color: var(--accent);">
+                    <span>Total Payable</span>
+                    <span>INR {{ '%.2f' | format(booking.total) }}</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Payment selector -->
+        <div class="glass-card" id="payment-method-card">
+            <div class="payment-tabs">
+                <div class="payment-tab active" data-target="method-upi" id="tab-upi">
+                    <i class="fa-solid fa-qrcode"></i> Google Pay / UPI
+                </div>
+                <div class="payment-tab" data-target="method-counter" id="tab-counter">
+                    <i class="fa-solid fa-couch"></i> Pay At Counter
+                </div>
+            </div>
+
+            <!-- UPI Payment Content -->
+            <div class="method-content active" id="method-upi">
+                <p style="font-size: 0.9rem; text-align: center; color: var(--text-muted);">
+                    Scan the QR code with your Google Pay or any UPI app to pay.
+                </p>
+
+                <!-- Mock UPI QR code representation -->
+                <div class="qr-container" id="gpay-qr-code">
+                    <div>
+                        <i class="fa-solid fa-qrcode" style="font-size: 4.5rem; margin-bottom: 0.5rem; color:#0B0B0B;"></i>
+                        <span style="color: #333; font-weight: bold;">MSB CINEMAS UPI</span>
+                    </div>
+                </div>
+
+                <div class="payment-details-box">
+                    <p style="font-size: 0.8rem; color: var(--text-muted); margin-bottom: 0.25rem;">UPI ID</p>
+                    <strong style="color: var(--accent); font-size: 1.1rem; letter-spacing: 0.5px;">pay@msbcinemas</strong>
+                    <p style="font-size: 0.8rem; color: var(--text-muted); margin-top: 0.5rem;">Amount: <strong>INR {{ '%.2f' | format(booking.total) }}</strong></p>
+                </div>
+
+                <form action="{{ url_for('payment') }}" method="POST">
+                    <input type="hidden" name="payment_method" value="Google Pay">
+                    <button type="submit" class="btn btn-accent" style="width: 100%; padding: 1rem; font-size: 1rem;" id="btn-submit-upi">
+                        <i class="fa-regular fa-circle-check"></i> I Have Paid
+                    </button>
+                </form>
+            </div>
+
+            <!-- Counter Payment Content -->
+            <div class="method-content" id="method-counter">
+                <div style="text-align: center; padding: 2rem 1rem;">
+                    <i class="fa-solid fa-users-rectangle" style="font-size: 3.5rem; color: var(--primary); margin-bottom: 1.5rem;"></i>
+                    <h3 style="font-size: 1.35rem; margin-bottom: 1rem;">Reserve Now, Pay Later</h3>
+                    <p style="color: var(--text-muted); font-size: 0.95rem; line-height: 1.6; margin-bottom: 2rem;">
+                        Secure your seat reservations online. You can pay using cash, card, or UPI directly at our Box Office counter. Please arrive at least <strong>15 minutes before showtime</strong> to complete your checkout and scan this pass.
+                    </p>
+                </div>
+
+                <form action="{{ url_for('payment') }}" method="POST">
+                    <input type="hidden" name="payment_method" value="Pay at Counter">
+                    <button type="submit" class="btn btn-primary" style="width: 100%; padding: 1rem; font-size: 1rem;" id="btn-submit-counter">
+                        Confirm Reservation
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        const tabs = document.querySelectorAll('.payment-tab');
+        const contents = document.querySelectorAll('.method-content');
+
+        tabs.forEach(tab => {
+            tab.addEventListener('click', () => {
+                tabs.forEach(t => t.classList.remove('active'));
+                contents.forEach(c => c.classList.remove('active'));
+
+                tab.classList.add('active');
+                const target = tab.getAttribute('data-target');
+                document.getElementById(target).classList.add('active');
+            });
+        });
+    });
+</script>
+{% endblock %}
